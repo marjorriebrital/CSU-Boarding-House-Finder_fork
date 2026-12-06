@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none">
+  <rect width="600" height="380" fill="#EFF9F3"/>
+  <rect y="275" width="600" height="105" fill="#D5E8DC"/>
+  <!-- Shared Pantry Counter -->
+  <rect x="85" y="195" width="290" height="105" rx="10" fill="#FFFFFF" stroke="#D8E2DD" stroke-width="4"/>
+  <rect x="80" y="185" width="300" height="18" rx="6" fill="#0F7B55"/>
+  <!-- Induction & Rice Cooker -->
+  <rect x="120" y="160" width="70" height="25" rx="6" fill="#17302A"/>
+  <rect x="220" y="140" width="64" height="45" rx="12" fill="#FFC531"/>
+  <rect x="234" y="132" width="36" height="10" rx="5" fill="#17302A"/>
+  <!-- Shared Fridge -->
+  <rect x="415" y="85" width="110" height="215" rx="16" fill="#DDF2E8" stroke="#0F7B55" stroke-width="5"/>
+  <line x1="415" y1="165" x2="525" y2="165" stroke="#0F7B55" stroke-width="4"/>
+  <rect x="430" y="115" width="8" height="30" rx="4" fill="#0F7B55"/>
+  <rect x="430" y="185" width="8" height="45" rx="4" fill="#0F7B55"/>
+</svg>

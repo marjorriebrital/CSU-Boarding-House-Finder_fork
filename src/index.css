@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+    --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: #17302A;
+    background-color: #FDFBF3;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-display {
+  font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+}
+
+.font-body {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom range slider matching Figma */
+input[type='range'].csu-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: #DDF2E8;
+  outline: none;
+}
+
+input[type='range'].csu-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 4px solid #0F7B55;
+  box-shadow: 0 3px 10px rgba(13, 51, 38, 0.25);
+  cursor: pointer;
+}
+
+input[type='range'].csu-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 4px solid #0F7B55;
+  box-shadow: 0 3px 10px rgba(13, 51, 38, 0.25);
+  cursor: pointer;
+}
+
+/* Subtle 3D tilted perspective camera for Explore map mode */
+.map-3d-stage {
+  perspective: 950px;
+  overflow: hidden;
+}
+
+.map-3d-plane {
+  transform: rotateX(34deg) scale(1.18);
+  transform-origin: center 58%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.map-flat-plane {
+  transform: rotateX(0deg) scale(1);
+  transform-origin: center center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom Leaflet marker overrides */
+.custom-map-pin {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Hide scrollbars cleanly for chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 2.6s ease-in-out infinite;
+}
+
+@keyframes bobWalk {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-walk-bob {
+  animation: bobWalk 0.32s ease-in-out infinite;
+}

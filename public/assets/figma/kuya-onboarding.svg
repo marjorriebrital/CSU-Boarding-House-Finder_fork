@@ -1,0 +1,267 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="330" viewBox="0 0 240 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Kuya Cee">
+<g id="ground shadow" filter="url(#filter0_f_0_145)">
+<ellipse cx="120" cy="294" rx="78" ry="18" fill="black" fill-opacity="0.22"/>
+</g>
+<g id="backpack" filter="url(#filter1_d_0_145)">
+<rect x="57" y="120" width="126" height="90" rx="33" fill="url(#paint0_linear_0_145)"/>
+</g>
+<g id="leg L" filter="url(#filter2_d_0_145)">
+<rect x="91.5" y="189" width="27" height="93" rx="13.5" fill="url(#paint1_linear_0_145)"/>
+</g>
+<g id="shoe L" filter="url(#filter3_d_0_145)">
+<ellipse cx="105" cy="280.5" rx="22.5" ry="12" fill="url(#paint2_linear_0_145)"/>
+</g>
+<rect id="sole L" x="82.5" y="283.5" width="45" height="7.5" rx="3.75" fill="#FFC531"/>
+<g id="leg R" filter="url(#filter4_d_0_145)">
+<rect x="121.5" y="189" width="27" height="93" rx="13.5" fill="url(#paint3_linear_0_145)"/>
+</g>
+<g id="shoe R" filter="url(#filter5_d_0_145)">
+<ellipse cx="135" cy="280.5" rx="22.5" ry="12" fill="url(#paint4_linear_0_145)"/>
+</g>
+<rect id="sole R" x="112.5" y="283.5" width="45" height="7.5" rx="3.75" fill="#FFC531"/>
+<g id="torso hoodie" filter="url(#filter6_di_0_145)">
+<rect x="69" y="111" width="102" height="99" rx="42" fill="url(#paint5_linear_0_145)"/>
+</g>
+<rect id="pocket" x="87" y="174" width="66" height="24" rx="12" fill="#0A5239" fill-opacity="0.35"/>
+<rect id="strap L" x="85.5" y="117" width="12" height="69" rx="6" fill="#FFC531"/>
+<rect id="strap R" x="142.5" y="117" width="12" height="69" rx="6" fill="#FFC531"/>
+<circle id="badge" cx="120" cy="153" r="12" fill="url(#paint6_linear_0_145)"/>
+<g id="arm L" filter="url(#filter7_d_0_145)">
+<rect x="59.3741" y="130.226" width="25.5" height="66" rx="12.75" transform="rotate(8 59.3741 130.226)" fill="url(#paint7_linear_0_145)"/>
+</g>
+<g id="hand L" filter="url(#filter8_d_0_145)">
+<circle cx="62.8146" cy="204.108" r="12.75" fill="url(#paint8_radial_0_145)"/>
+</g>
+<g id="arm R" filter="url(#filter9_d_0_145)">
+<rect x="179.258" y="137.986" width="25.5" height="69" rx="12.75" transform="rotate(-152 179.258 137.986)" fill="url(#paint9_linear_0_145)"/>
+</g>
+<g id="hand R" filter="url(#filter10_d_0_145)">
+<circle cx="200.394" cy="77.8266" r="12.75" fill="url(#paint10_radial_0_145)"/>
+</g>
+<ellipse id="hair back" cx="120" cy="49.5" rx="73.5" ry="49.5" fill="url(#paint11_linear_0_145)"/>
+<ellipse id="ear L" cx="54" cy="84" rx="9" ry="12" fill="url(#paint12_radial_0_145)"/>
+<ellipse id="ear R" cx="186" cy="84" rx="9" ry="12" fill="url(#paint13_radial_0_145)"/>
+<g id="face" filter="url(#filter11_di_0_145)">
+<ellipse cx="120" cy="76.5" rx="66" ry="58.5" fill="url(#paint14_radial_0_145)"/>
+</g>
+<ellipse id="bangs" cx="120" cy="36" rx="58.5" ry="27" fill="url(#paint15_linear_0_145)"/>
+<ellipse id="sideburn L" cx="69" cy="55.5" rx="15" ry="22.5" fill="url(#paint16_linear_0_145)"/>
+<ellipse id="sideburn R" cx="171" cy="55.5" rx="15" ry="22.5" fill="url(#paint17_linear_0_145)"/>
+<ellipse id="eye L" cx="93.75" cy="86.25" rx="8.25" ry="11.25" fill="#241510"/>
+<ellipse id="eye R" cx="146.25" cy="86.25" rx="8.25" ry="11.25" fill="#241510"/>
+<circle id="glint L" cx="93.375" cy="81.375" r="3.375" fill="white"/>
+<circle id="glint R" cx="145.875" cy="81.375" r="3.375" fill="white"/>
+<g id="cheek L" filter="url(#filter12_f_0_145)">
+<ellipse cx="80.25" cy="105.75" rx="11.25" ry="6.75" fill="#FF6B5B" fill-opacity="0.45"/>
+</g>
+<g id="cheek R" filter="url(#filter13_f_0_145)">
+<ellipse cx="159.75" cy="105.75" rx="11.25" ry="6.75" fill="#FF6B5B" fill-opacity="0.45"/>
+</g>
+<g id="smile">
+<path id="Vector" d="M108 105C112.5 115.5 127.5 115.5 132 105" stroke-width="3.9" stroke-linecap="round" stroke="#8B3A2B"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_145" x="31.5" y="265.5" width="177" height="57" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="5.25" result="effect1_foregroundBlur_0_145"/>
+</filter>
+<filter id="filter1_d_0_145" x="48" y="117" width="144" height="108" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="6"/>
+<feGaussianBlur stdDeviation="4.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter2_d_0_145" x="85.5" y="187.5" width="39" height="105" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4.5"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter3_d_0_145" x="78" y="268.5" width="54" height="33" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4.5"/>
+<feGaussianBlur stdDeviation="2.25"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter4_d_0_145" x="115.5" y="187.5" width="39" height="105" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4.5"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter5_d_0_145" x="108" y="268.5" width="54" height="33" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4.5"/>
+<feGaussianBlur stdDeviation="2.25"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter6_di_0_145" x="57" y="103.5" width="126" height="126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="7.5"/>
+<feGaussianBlur stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-6" dy="-7.5"/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_145"/>
+</filter>
+<filter id="filter7_d_0_145" x="45.8374" y="130.374" width="43.1397" height="77.609" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4.5"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter8_d_0_145" x="45.5646" y="189.858" width="34.5" height="34.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="2.25"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter9_d_0_145" x="155.233" y="68.0817" width="57.9271" height="75.9133" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4.5"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter10_d_0_145" x="183.144" y="63.5766" width="34.5" height="34.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="2.25"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+</filter>
+<filter id="filter11_di_0_145" x="45" y="12" width="150" height="138" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="6"/>
+<feGaussianBlur stdDeviation="4.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_145"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_145" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-4.5" dy="-6"/>
+<feGaussianBlur stdDeviation="4.5"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_145"/>
+</filter>
+<filter id="filter12_f_0_145" x="64.5" y="94.5" width="31.5" height="22.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.25" result="effect1_foregroundBlur_0_145"/>
+</filter>
+<filter id="filter13_f_0_145" x="144" y="94.5" width="31.5" height="22.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.25" result="effect1_foregroundBlur_0_145"/>
+</filter>
+<linearGradient id="paint0_linear_0_145" x1="120" y1="120" x2="120" y2="210" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD964"/>
+<stop offset="1" stop-color="#F0A800"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_145" x1="91.5" y1="235.5" x2="118.5" y2="235.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#41558F"/>
+<stop offset="1" stop-color="#26345C"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_145" x1="105" y1="268.5" x2="105" y2="292.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#D9E3DF"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_145" x1="121.5" y1="235.5" x2="148.5" y2="235.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#41558F"/>
+<stop offset="1" stop-color="#26345C"/>
+</linearGradient>
+<linearGradient id="paint4_linear_0_145" x1="135" y1="268.5" x2="135" y2="292.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#D9E3DF"/>
+</linearGradient>
+<linearGradient id="paint5_linear_0_145" x1="120" y1="111" x2="120" y2="210" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1DB383"/>
+<stop offset="0.55" stop-color="#0F7B55"/>
+<stop offset="1" stop-color="#0A5239"/>
+</linearGradient>
+<linearGradient id="paint6_linear_0_145" x1="120" y1="141" x2="120" y2="165" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE08A"/>
+<stop offset="1" stop-color="#FFB800"/>
+</linearGradient>
+<linearGradient id="paint7_linear_0_145" x1="59.3741" y1="163.226" x2="84.8741" y2="163.226" gradientUnits="userSpaceOnUse">
+<stop stop-color="#16A074"/>
+<stop offset="1" stop-color="#0A5F42"/>
+</linearGradient>
+<radialGradient id="paint8_radial_0_145" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(59.7546 199.008) scale(12.75)">
+<stop stop-color="#FFD7B0"/>
+<stop offset="1" stop-color="#E8A276"/>
+</radialGradient>
+<linearGradient id="paint9_linear_0_145" x1="179.258" y1="172.486" x2="204.758" y2="172.486" gradientUnits="userSpaceOnUse">
+<stop stop-color="#16A074"/>
+<stop offset="1" stop-color="#0A5F42"/>
+</linearGradient>
+<radialGradient id="paint10_radial_0_145" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(197.334 72.7266) scale(12.75)">
+<stop stop-color="#FFD7B0"/>
+<stop offset="1" stop-color="#E8A276"/>
+</radialGradient>
+<linearGradient id="paint11_linear_0_145" x1="120" y1="0" x2="120" y2="99" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3A271E"/>
+<stop offset="1" stop-color="#1E120D"/>
+</linearGradient>
+<radialGradient id="paint12_radial_0_145" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(51.84 79.2) scale(9 12)">
+<stop stop-color="#FFD7B0"/>
+<stop offset="1" stop-color="#E8A276"/>
+</radialGradient>
+<radialGradient id="paint13_radial_0_145" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(183.84 79.2) scale(9 12)">
+<stop stop-color="#FFD7B0"/>
+<stop offset="1" stop-color="#E8A276"/>
+</radialGradient>
+<radialGradient id="paint14_radial_0_145" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(104.16 53.1) scale(66 58.5)">
+<stop stop-color="#FFDDBA"/>
+<stop offset="0.7" stop-color="#F0B185"/>
+<stop offset="1" stop-color="#DB9368"/>
+</radialGradient>
+<linearGradient id="paint15_linear_0_145" x1="120" y1="9" x2="120" y2="63" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3A271E"/>
+<stop offset="1" stop-color="#1E120D"/>
+</linearGradient>
+<linearGradient id="paint16_linear_0_145" x1="69" y1="33" x2="69" y2="78" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3A271E"/>
+<stop offset="1" stop-color="#1E120D"/>
+</linearGradient>
+<linearGradient id="paint17_linear_0_145" x1="171" y1="33" x2="171" y2="78" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3A271E"/>
+<stop offset="1" stop-color="#1E120D"/>
+</linearGradient>
+</defs>
+</svg>
