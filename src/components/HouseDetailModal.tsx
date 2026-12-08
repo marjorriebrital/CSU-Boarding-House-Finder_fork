@@ -187,7 +187,11 @@ export function HouseDetailModal({
                 {house.name}
               </h2>
               <div className="flex flex-wrap items-center gap-2 mt-2">
-                {house.accredited ? (
+                {house.isDemo ? (
+                  <span className="inline-flex items-center gap-1.5 bg-[#FFF1C7] text-[#7A4B00] text-[12px] font-extrabold px-3 py-1 rounded-full">
+                    DEMO SAMPLE · NOT VERIFIED
+                  </span>
+                ) : house.accredited ? (
                   <span className="inline-flex items-center gap-1.5 bg-[#DDF2E8] text-[#0A5239] text-[12px] font-extrabold px-3 py-1 rounded-full">
                     <SolarIcon name="check-circle-bold" size={14} className="text-[#0F7B55]" />
                     CSU Accredited
@@ -198,7 +202,7 @@ export function HouseDetailModal({
                     {house.accreditationStatus}
                   </span>
                 )}
-                {house.accreditationRef && (
+                {!house.isDemo && house.accreditationRef && (
                   <span className="text-[12px] font-semibold text-[#6B7F78]">
                     Ref. {house.accreditationRef} · valid to {house.accreditationValidUntil || 'Mar 2027'}
                   </span>

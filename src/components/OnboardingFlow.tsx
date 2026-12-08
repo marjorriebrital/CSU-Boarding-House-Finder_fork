@@ -91,7 +91,7 @@ export function OnboardingFlow({
               Find your home near CSU, one stroll at a time.
             </h1>
             <p className="mt-3 text-[15px] leading-[1.45] font-semibold text-white/90 text-center max-w-[330px]">
-              I walk you past every CSU-accredited boarding house around Ampayon. See prices, open rooms and real maps, then call the owner.
+              Explore boarding houses around Ampayon. Compare prices, open rooms, and map locations before contacting an owner.
             </p>
           </div>
 

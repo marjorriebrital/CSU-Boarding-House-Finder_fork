@@ -279,7 +279,8 @@ export function MapExplorerView({
               <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#6B7F78] mt-0.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0F7B55] inline-block shrink-0" />
                 <span className="truncate">
-                  CSU accredited · {displayDistance(selectedHouse)}
+                  {selectedHouse.isDemo ? 'Demo sample · not verified' : 'CSU accredited'} ·{' '}
+                  {displayDistance(selectedHouse)}
                 </span>
               </div>
               <div className="flex items-center gap-2 mt-1.5">

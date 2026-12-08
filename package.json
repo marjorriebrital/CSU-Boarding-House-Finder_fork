@@ -3,20 +3,26 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0 <23.0.0"
+  },
   "scripts": {
-    "dev": "concurrently -n API,WEB -c green,cyan \"node --no-warnings server/index.mjs\" \"vite\"",
+    "dev": "concurrently -n API,WEB -c green,cyan \"node --no-warnings server/dev.mjs\" \"vite\"",
     "server": "node --no-warnings server/index.mjs",
     "client": "vite",
     "build": "vite build",
-    "start": "NODE_ENV=production node --no-warnings server/index.mjs"
+    "test": "node --test",
+    "start": "node --no-warnings server/start.mjs",
+    "create-admin": "node --no-warnings server/create-admin.mjs"
   },
   "dependencies": {
     "@iconify-json/solar": "^1.2.3",
     "@iconify/react": "^5.2.0",
     "cors": "^2.8.5",
     "express": "^4.21.2",
+    "file-type": "^22.3.0",
     "leaflet": "^1.9.4",
-    "multer": "^1.4.5-lts.1",
+    "multer": "^2.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

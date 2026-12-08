@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: csu-boarding-house-finder
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    initialDeployHook: npm run create-admin
+    healthCheckPath: /api/health
+    disk:
+      name: csu-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CSU_DATA_DIR
+        value: /var/data/db
+      - key: CSU_UPLOADS_DIR
+        value: /var/data/uploads
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

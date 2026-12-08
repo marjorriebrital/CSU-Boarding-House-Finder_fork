@@ -5,11 +5,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.join(__dirname, 'data');
-export const uploadsDir = path.join(__dirname, 'uploads');
+const dataDir = path.resolve(process.env.CSU_DATA_DIR || path.join(__dirname, 'data'));
+export const uploadsDir = path.resolve(process.env.CSU_UPLOADS_DIR || path.join(__dirname, 'uploads'));
+export const publicPhotosDir = path.join(uploadsDir, 'photos');
+export const privateDocsDir = path.join(uploadsDir, 'private');
 
 fs.mkdirSync(dataDir, { recursive: true });
 fs.mkdirSync(uploadsDir, { recursive: true });
+fs.mkdirSync(publicPhotosDir, { recursive: true });
+fs.mkdirSync(privateDocsDir, { recursive: true });
 
 const dbPath = path.join(dataDir, 'csu_bh_finder.sqlite');
 export const db = new DatabaseSync(dbPath);
@@ -59,6 +63,7 @@ export function initSchema() {
       password_hash TEXT NOT NULL,
       role TEXT NOT NULL CHECK(role IN ('owner', 'admin', 'student')),
       phone TEXT,
+      is_demo INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL
     );
 
@@ -100,6 +105,7 @@ export function initSchema() {
       docs_json TEXT NOT NULL DEFAULT '[]',
       icon_variant INTEGER NOT NULL DEFAULT 1,
       status TEXT NOT NULL DEFAULT 'active',
+      is_demo INTEGER NOT NULL DEFAULT 0,
       last_updated TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
@@ -133,6 +139,15 @@ export function initSchema() {
       created_at TEXT NOT NULL
     );
   `);
+
+  const userColumns = db.prepare('PRAGMA table_info(users)').all();
+  if (!userColumns.some((column) => column.name === 'is_demo')) {
+    db.exec('ALTER TABLE users ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0');
+  }
+  const houseColumns = db.prepare('PRAGMA table_info(boarding_houses)').all();
+  if (!houseColumns.some((column) => column.name === 'is_demo')) {
+    db.exec('ALTER TABLE boarding_houses ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0');
+  }
 }
 
 export function serializeHouse(row) {
@@ -148,6 +163,7 @@ export function serializeHouse(row) {
   return {
     id: row.id,
     ownerId: row.owner_id,
+    isDemo: Boolean(row.is_demo),
     name: row.name,
     ownerName: row.owner_name,
     contactNumber: row.contact_number,

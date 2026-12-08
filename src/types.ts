@@ -33,6 +33,7 @@ export type AccreditationStatus =
 export interface BoardingHouse {
   id: number;
   ownerId: number | null;
+  isDemo: boolean;
   name: string;
   ownerName: string;
   contactNumber: string;

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { db, computeDistanceMeters, hashPassword } from './db.mjs';
 
 export function seedIfEmpty() {
@@ -5,12 +6,12 @@ export function seedIfEmpty() {
   if (countRow.cnt > 0) return;
 
   const now = new Date().toISOString();
-  const demoPasswordHash = hashPassword('csu2026');
+  const demoPasswordHash = hashPassword(crypto.randomBytes(32).toString('hex'));
 
   // Create CSU Accreditation Admin
   const insertUser = db.prepare(`
-    INSERT INTO users (name, email, password_hash, role, phone, created_at)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO users (name, email, password_hash, role, phone, is_demo, created_at)
+    VALUES (?, ?, ?, ?, ?, 1, ?)
   `);
 
   insertUser.run(
@@ -343,8 +344,8 @@ export function seedIfEmpty() {
       accreditation_status, inspection_date, admin_notes, min_price, max_price,
       rooms_open, availability_label, room_types_json, inclusions_json,
       house_rules, owner_note, house_type, vibe, curfew, photos_json, docs_json,
-      icon_variant, status, last_updated, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      icon_variant, status, last_updated, created_at, is_demo
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
   `);
 
   const insertLog = db.prepare(`

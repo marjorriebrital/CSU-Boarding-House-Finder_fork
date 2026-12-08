@@ -126,7 +126,7 @@ export function ExploreWalkView({
 
           <div className="mt-4">
             <h1 className="font-display text-[26px] sm:text-[30px] font-semibold text-[#17302A]">
-              {sorted.length} accredited {sorted.length === 1 ? 'house' : 'houses'}
+              {sorted.length} nearby boarding {sorted.length === 1 ? 'house' : 'houses'}
             </h1>
             <p className="text-[13px] font-semibold text-[#6B7F78]">
               {filters.onlyOpen ? 'Open rooms · ' : ''}up to {formatPeso(filters.maxBudget)}/mo · near CSU Ampayon
@@ -210,7 +210,10 @@ export function ExploreWalkView({
                       </div>
                       <div className="flex items-center gap-1.5 mt-0.5 text-[12px] font-semibold text-[#6B7F78]">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#0F7B55] inline-block" />
-                        <span>CSU accredited · {formatDistance(house.distanceMeters)}</span>
+                        <span>
+                          {house.isDemo ? 'Demo sample · not verified' : 'CSU accredited'} ·{' '}
+                          {formatDistance(house.distanceMeters)}
+                        </span>
                       </div>
                       <div className="flex items-baseline gap-1 mt-1">
                         <span className="font-display text-[19px] font-semibold text-[#0F7B55]">
@@ -387,10 +390,16 @@ export function ExploreWalkView({
                   {currentHouse.name}
                 </h2>
                 <div className="flex flex-wrap items-center gap-2 mt-1">
-                  <span className="inline-flex items-center gap-1 bg-[#DDF2E8] text-[#0A5239] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-                    <SolarIcon name="check-circle-bold" size={13} className="text-[#0F7B55]" />
-                    CSU Accredited
-                  </span>
+                  {currentHouse.isDemo ? (
+                    <span className="inline-flex items-center gap-1 bg-[#FFF1C7] text-[#7A4B00] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                      DEMO · NOT VERIFIED
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 bg-[#DDF2E8] text-[#0A5239] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                      <SolarIcon name="check-circle-bold" size={13} className="text-[#0F7B55]" />
+                      CSU Accredited
+                    </span>
+                  )}
                   <span className="text-[12px] font-semibold text-[#6B7F78]">
                     {formatDistance(currentHouse.distanceMeters)} away
                   </span>

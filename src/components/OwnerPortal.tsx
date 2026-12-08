@@ -33,31 +33,37 @@ export function OwnerPortal({
   const [regPhone, setRegPhone] = useState('');
   const [authError, setAuthError] = useState('');
   const [demoAccounts, setDemoAccounts] = useState<DemoAccount[]>([]);
+  const [documentError, setDocumentError] = useState('');
 
   const [houses, setHouses] = useState<BoardingHouse[]>([]);
   const [loading, setLoading] = useState(false);
+  const [houseLoadError, setHouseLoadError] = useState('');
   const [editingHouse, setEditingHouse] = useState<Partial<BoardingHouse> | null>(null);
   const [isNewApplication, setIsNewApplication] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const [formError, setFormError] = useState('');
+  const [listingActionError, setListingActionError] = useState('');
+  const [busyHouseId, setBusyHouseId] = useState<number | null>(null);
   const [mapLayer, setMapLayer] = useState<MapLayerMode>('google-street');
 
   useEffect(() => {
+    if (!import.meta.env.DEV) return;
     api
       .getDemoAccounts()
       .then((res) => setDemoAccounts(res.accounts.filter((a) => a.role === 'owner')))
-      .catch(() => {});
+      .catch((err) => setAuthError(err instanceof Error ? err.message : 'Failed to load demo accounts.'));
   }, []);
 
   const loadOwnerHouses = async () => {
     if (!user) return;
     setLoading(true);
+    setHouseLoadError('');
     try {
       const res = await api.getOwnerHouses();
       setHouses(res.houses);
-    } catch {
-      setHouses([]);
+    } catch (err) {
+      setHouseLoadError(err instanceof Error ? err.message : 'Failed to load your boarding houses.');
     } finally {
       setLoading(false);
     }
@@ -95,7 +101,7 @@ export function OwnerPortal({
   const handleDemoLogin = async (demoEmail: string) => {
     setAuthError('');
     try {
-      const res = await api.login(demoEmail, 'csu2026');
+      const res = await api.demoLogin(demoEmail);
       setStoredToken(res.token);
       onUserChange(res.user);
     } catch (err) {
@@ -114,6 +120,7 @@ export function OwnerPortal({
     setIsNewApplication(true);
     setFormError('');
     setSaveMessage('');
+    setDocumentError('');
     setEditingHouse({
       name: '',
       ownerName: user?.name || '',
@@ -147,13 +154,14 @@ export function OwnerPortal({
     setIsNewApplication(false);
     setFormError('');
     setSaveMessage('');
+    setDocumentError('');
     setEditingHouse({ ...house });
   };
 
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || e.target.files.length === 0 || !editingHouse) return;
     try {
-      const res = await api.uploadFiles(e.target.files);
+      const res = await api.uploadFiles(e.target.files, 'photos');
       const urls = res.files.map((f) => f.url);
       setEditingHouse((prev) =>
         prev ? { ...prev, photos: [...(prev.photos || []), ...urls] } : prev
@@ -169,7 +177,7 @@ export function OwnerPortal({
   ) => {
     if (!e.target.files || e.target.files.length === 0 || !editingHouse) return;
     try {
-      const res = await api.uploadFiles(e.target.files);
+      const res = await api.uploadFiles(e.target.files, 'documents');
       const newDocs: UploadedDoc[] = res.files.map((f) => ({
         name: f.name,
         type: docType,
@@ -201,11 +209,15 @@ export function OwnerPortal({
           'Application submitted! The CSU Office of Student Affairs will review and schedule an inspection.'
         );
       } else if (editingHouse.id) {
-        await api.updateOwnerHouse(editingHouse.id, {
+        const { house } = await api.updateOwnerHouse(editingHouse.id, {
           ...editingHouse,
           resubmitAccreditation: editingHouse.accreditationStatus === 'Needs changes',
         });
-        setSaveMessage('Boarding house details, photos, and map location updated!');
+        setSaveMessage(
+          editingHouse.accredited && !house.accredited
+            ? 'Changes saved. The listing is hidden from students while CSU reviews the updated name, location, or documents.'
+            : 'Boarding house details, photos, and map location updated!'
+        );
       }
       await loadOwnerHouses();
       onHousesChanged();
@@ -214,6 +226,23 @@ export function OwnerPortal({
       setFormError(err instanceof Error ? err.message : 'Failed to save changes.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleToggleListing = async (house: BoardingHouse) => {
+    setListingActionError('');
+    setBusyHouseId(house.id);
+    try {
+      const { house: updated } = await api.updateListingStatus(
+        house.id,
+        house.status === 'hidden' ? 'active' : 'hidden'
+      );
+      setHouses((prev) => prev.map((item) => (item.id === house.id ? updated : item)));
+      onHousesChanged();
+    } catch (err) {
+      setListingActionError(err instanceof Error ? err.message : 'Failed to update listing status.');
+    } finally {
+      setBusyHouseId(null);
     }
   };
 
@@ -320,11 +349,17 @@ export function OwnerPortal({
                 <input
                   type="password"
                   required
+                  minLength={authMode === 'register' ? 12 : undefined}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   className="w-full border border-[#E4EBE7] rounded-xl px-3.5 py-2.5 text-[14px] font-semibold focus:outline-none focus:border-[#0F7B55]"
                 />
+                {authMode === 'register' && (
+                  <p className="text-[11px] font-semibold text-[#6B7F78]">
+                    Use at least 12 characters for a new owner account.
+                  </p>
+                )}
               </div>
 
               {authError && (
@@ -341,11 +376,10 @@ export function OwnerPortal({
               </button>
             </form>
 
-            {/* Quick Demo Accounts from BH NAMES.pdf */}
-            {demoAccounts.length > 0 && (
+            {import.meta.env.DEV && demoAccounts.length > 0 && (
               <div className="mt-6 pt-5 border-t border-[#E4EBE7]">
                 <p className="text-[12px] font-extrabold text-[#6B7F78] uppercase tracking-wide mb-2">
-                  Quick Demo Owner Logins (password: csu2026)
+                  Demo accounts only — sample profiles, not verified owners
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
                   {demoAccounts.map((acc) => (
@@ -378,6 +412,18 @@ export function OwnerPortal({
     const lat = editingHouse.lat ?? CSU_CAMPUS.lat;
     const lng = editingHouse.lng ?? CSU_CAMPUS.lng;
     const computedDist = computeHaversineMeters(lat, lng);
+    const originalHouse = editingHouse.id
+      ? houses.find((house) => house.id === editingHouse.id)
+      : undefined;
+    const requiresReReview = Boolean(
+      originalHouse?.accredited &&
+        (editingHouse.name !== originalHouse.name ||
+          editingHouse.address !== originalHouse.address ||
+          editingHouse.landmark !== originalHouse.landmark ||
+          editingHouse.lat !== originalHouse.lat ||
+          editingHouse.lng !== originalHouse.lng ||
+          JSON.stringify(editingHouse.docs || []) !== JSON.stringify(originalHouse.docs || []))
+    );
 
     const updateRoom = (idx: number, patch: Partial<RoomType>) => {
       const next = [...rooms];
@@ -575,7 +621,7 @@ export function OwnerPortal({
                   Upload Photos
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                     multiple
                     onChange={handlePhotoUpload}
                     className="hidden"
@@ -836,6 +882,7 @@ export function OwnerPortal({
                         Attach {docType}
                         <input
                           type="file"
+                          accept=".pdf,image/jpeg,image/png"
                           onChange={(e) => handleDocUpload(docType, e)}
                           className="hidden"
                         />
@@ -846,14 +893,27 @@ export function OwnerPortal({
                 {(editingHouse.docs || []).length > 0 && (
                   <div className="flex flex-wrap gap-2 pt-1">
                     {(editingHouse.docs || []).map((d, i) => (
-                      <span
+                      <button
                         key={i}
+                        type="button"
+                        disabled={!d.url}
+                        onClick={() =>
+                          api.downloadDocument(d.url, d.name).catch((err) =>
+                            setDocumentError(err instanceof Error ? err.message : 'Document download failed.')
+                          )
+                        }
                         className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-full text-[11px] font-bold text-[#17302A] border border-[#E4EBE7]"
                       >
-                        ✓ {d.type}: {d.name}
-                      </span>
+                        ✓ {d.type}: {d.name} · Open
+                      </button>
                     ))}
                   </div>
+                )}
+                {documentError && <p role="alert" className="text-[12px] font-bold text-[#B91C1C]">{documentError}</p>}
+                {requiresReReview && (
+                  <p className="rounded-xl border border-[#F2C572] bg-[#FFF8E6] px-3 py-2 text-[12px] font-bold text-[#7A4B00]">
+                    Saving these changes will temporarily hide this accredited listing while CSU reviews the updated name, location, or documents. Price and room-availability edits do not require re-review.
+                  </p>
                 )}
               </div>
             </div>
@@ -946,10 +1006,20 @@ export function OwnerPortal({
             {saveMessage}
           </div>
         )}
+        {listingActionError && (
+          <div role="alert" className="bg-[#FFF5F5] border border-[#FECACA] text-[#B91C1C] rounded-2xl px-4 py-3 text-[13px] font-extrabold">
+            {listingActionError}
+          </div>
+        )}
+        {houseLoadError && (
+          <div role="alert" className="bg-[#FFF5F5] border border-[#FECACA] text-[#B91C1C] rounded-2xl px-4 py-3 text-[13px] font-extrabold">
+            {houseLoadError}
+          </div>
+        )}
 
         {loading ? (
           <p className="text-[14px] font-semibold text-[#6B7F78]">Loading your boarding houses...</p>
-        ) : houses.length === 0 ? (
+        ) : houseLoadError ? null : houses.length === 0 ? (
           <div className="bg-white rounded-[24px] p-8 text-center border border-[#E4EBE7]">
             <p className="font-display text-[20px] text-[#17302A]">
               You haven&apos;t registered a boarding house yet
@@ -986,7 +1056,25 @@ export function OwnerPortal({
                           <h2 className="font-display text-[20px] font-semibold text-[#17302A]">
                             {h.name}
                           </h2>
-                          {h.accredited ? (
+                          {h.isDemo && (
+                            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FFF1C7] text-[#7A4B00]">
+                              DEMO — NOT VERIFIED
+                            </span>
+                          )}
+                          <span
+                            className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                              h.status === 'hidden'
+                                ? 'bg-[#E4EBE7] text-[#6B7F78]'
+                                : 'bg-[#DDF2E8] text-[#0A5239]'
+                            }`}
+                          >
+                            {h.status === 'hidden' ? 'Hidden from students' : 'Visible to students'}
+                          </span>
+                          {h.isDemo ? (
+                            <span className="text-[11px] font-extrabold text-[#7A4B00]">
+                              Sample accreditation state: {h.accreditationStatus}
+                            </span>
+                          ) : h.accredited ? (
                             <span className="inline-flex items-center gap-1 bg-[#DDF2E8] text-[#0A5239] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
                               <SolarIcon name="check-circle-bold" size={13} />
                               CSU Accredited ({h.accreditationRef})
@@ -1004,14 +1092,24 @@ export function OwnerPortal({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => startEditHouse(h)}
-                      className="inline-flex items-center justify-center gap-1.5 bg-[#0F7B55] hover:bg-[#0c6646] text-white font-display font-semibold text-[14px] px-5 py-2.5 rounded-full cursor-pointer shrink-0"
-                    >
-                      <SolarIcon name="pen-new-square-bold" size={16} />
-                      Edit Name, Photos &amp; Pin
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => startEditHouse(h)}
+                        className="inline-flex items-center justify-center gap-1.5 bg-[#0F7B55] hover:bg-[#0c6646] text-white font-display font-semibold text-[14px] px-4 py-2.5 rounded-full cursor-pointer shrink-0"
+                      >
+                        <SolarIcon name="pen-new-square-bold" size={16} />
+                        Edit Listing
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busyHouseId === h.id}
+                        onClick={() => handleToggleListing(h)}
+                        className="inline-flex items-center justify-center gap-1.5 bg-[#FFF1C7] hover:bg-[#ffe7a0] text-[#17302A] font-display font-semibold text-[13px] px-4 py-2.5 rounded-full cursor-pointer disabled:opacity-60"
+                      >
+                        {h.status === 'hidden' ? 'Restore Listing' : 'Hide Listing'}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Accreditation Status Tracker matching MVP Plan Page 9 */}

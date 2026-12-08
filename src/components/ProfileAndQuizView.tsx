@@ -49,7 +49,7 @@ export function ProfileAndQuizView({
     {
       id: 'shortlister',
       title: 'Smart Shortlister',
-      desc: 'Save 2+ accredited houses to shortlist',
+      desc: 'Save 2+ houses to shortlist',
       unlocked: savedCount >= 2,
       icon: 'heart-bold',
     },
@@ -150,7 +150,7 @@ export function ProfileAndQuizView({
                   className="w-20 h-24 shrink-0"
                 />
                 <p className="text-[14px] font-bold text-[#17302A]">
-                  These 3 CSU-accredited boarding houses match your budget, vibe, and room style!
+                  These 3 boarding houses match your budget, vibe, and room style!
                 </p>
               </div>
 
@@ -466,7 +466,7 @@ export function ProfileAndQuizView({
             Customize Kuya Cee
           </h2>
           <p className="text-[12px] font-semibold text-[#6B7F78] mt-0.5">
-            Unlock outfit colors by exploring CSU-accredited boarding houses!
+            Unlock outfit colors by exploring boarding houses!
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
             {outfits.map((o) => {

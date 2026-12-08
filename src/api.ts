@@ -83,13 +83,44 @@ export const api = {
 
   getDemoAccounts: () => apiFetch<{ accounts: DemoAccount[] }>('/api/auth/demo-accounts'),
 
-  uploadFiles: async (files: FileList | File[]) => {
+  demoLogin: (email: string) =>
+    apiFetch<{ token: string; user: AuthUser }>('/api/auth/demo-login', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
+
+  uploadFiles: async (files: FileList | File[], purpose: 'photos' | 'documents') => {
     const fd = new FormData();
     Array.from(files).forEach((f) => fd.append('files', f));
-    return apiFetch<{ files: { name: string; url: string; size: number }[] }>('/api/upload', {
+    return apiFetch<{ files: { name: string; url: string; size: number }[] }>(
+      `/api/upload/${purpose}`,
+      {
       method: 'POST',
       body: fd,
+      }
+    );
+  },
+
+  downloadDocument: async (url: string, fileName: string) => {
+    if (!url.startsWith('/api/private-documents/') && !url.startsWith('/uploads/')) {
+      throw new Error('Unsupported document URL.');
+    }
+    const token = getStoredToken();
+    const response = await fetch(url, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.error || `Request failed (${response.status})`);
+    }
+    const objectUrl = URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   },
 
   getOwnerHouses: () => apiFetch<{ houses: BoardingHouse[] }>('/api/owner/houses'),
@@ -109,12 +140,27 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
+  updateListingStatus: (id: number, status: 'active' | 'hidden') =>
+    apiFetch<{ house: BoardingHouse }>(`/api/owner/houses/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
+
+  deleteOwnerHouse: (id: number) =>
+    apiFetch<{ ok: boolean }>(`/api/owner/houses/${id}`, { method: 'DELETE' }),
+
   getAdminApplications: () =>
     apiFetch<{ houses: BoardingHouse[]; reports: ProblemReport[] }>('/api/admin/applications'),
 
   submitAdminDecision: (
     id: number,
-    payload: { status: string; note: string; inspectionDate?: string }
+    payload: {
+      status: string;
+      note: string;
+      inspectionDate?: string;
+      ownerIdentityVerified?: boolean;
+      documentsReviewed?: boolean;
+    }
   ) =>
     apiFetch<{ house: BoardingHouse }>(`/api/admin/houses/${id}/decision`, {
       method: 'POST',

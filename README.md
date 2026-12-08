@@ -1,12 +1,12 @@
 # CSU Boarding House Finder
 
-A mobile-first (and tablet/laptop responsive) full-stack web application for **Caraga State University (CSU) — Ampayon, Butuan City**, designed from the [CSU Boarding House Finder MVP Plan.pdf](./CSU%20Boarding%20House%20Finder%20MVP%20Plan.pdf), seeded with the 10 boarding houses from [BH NAMES.pdf](./BH%20NAMES.pdf), and styled after the Figma app UI.
+A mobile-first (and tablet/laptop responsive) full-stack web application for **Caraga State University (CSU) — Ampayon, Butuan City**, designed from the [CSU Boarding House Finder MVP Plan.pdf](./CSU%20Boarding%20House%20Finder%20MVP%20Plan.pdf) and styled after the Figma app UI. Development mode can seed sample listings based on [BH NAMES.pdf](./BH%20NAMES.pdf); those records, owners, contact details, accreditation states, and illustrations are demo-only and are not verified.
 
-## 100% Free Tech Stack
+## Application Stack
 - **Frontend:** React 19 + TypeScript + Vite + Tailwind CSS v4
 - **Icons:** Solar Bold Icons (`@iconify/react` + `@iconify-json/solar`)
 - **Real Map:** Leaflet interactive map centered on Caraga State University (`8.9565, 125.5964`) with Google Maps street/satellite layers, live Google Maps Embed view, and Google Maps walking directions
-- **Backend & Database:** Node.js + Express + built-in `node:sqlite` (`server/data/csu_bh_finder.sqlite`) + `multer` local photo/document uploads (`server/uploads/`)
+- **Backend & Database:** Node.js 22+ + Express + built-in `node:sqlite` + Multer 2.x; listing photos are public media while accreditation documents require owner/admin authorization
 
 ## Running Locally
 ```bash
@@ -22,6 +22,38 @@ npm run build
 npm start
 ```
 
-## Demo Accounts (Password: `csu2026`)
+Production requires absolute paths on persistent storage:
+```text
+NODE_ENV=production
+CSU_DATA_DIR=<persistent path for the SQLite database>
+CSU_UPLOADS_DIR=<persistent path for uploaded photos and documents>
+```
+
+Terminate TLS at a trusted HTTPS reverse proxy that forwards `X-Forwarded-Proto: https`. The production server rejects non-HTTPS requests except its health check. Keep SQLite on one app instance and back up the database together with uploads. Do not commit credentials or secrets to `.env` files.
+
+Create or rotate an admin account through the one-time `npm run create-admin` command using `ADMIN_EMAIL` and `ADMIN_PASSWORD` environment secrets (password must be at least 12 characters). The command refuses to promote a demo account or a non-admin account.
+
+## Recommended Hosting: Render
+
+The included [render.yaml](./render.yaml) configures a single Node.js web service with HTTPS, the production build, and a persistent disk mounted at `/var/data`. SQLite and uploaded photos/documents are stored on that disk. Render persistent disks require a paid web-service plan; disk-backed services run as a single instance and deployments can briefly interrupt service. This keeps the current SQLite design simple, but do not add replicas or autoscaling without migrating to shared production storage.
+
+To deploy, connect this repository to Render and create a Blueprint from `render.yaml`. Set the prompted `ADMIN_EMAIL` and `ADMIN_PASSWORD` secrets; the initial deploy hook provisions the administrator. The service uses Render's provided `PORT`; `/api/health` is the health check. Never set `ENABLE_DEMO_DATA=true` in production.
+
+## Local Demo Accounts (Development Only)
+
+Development mode can sign in to sample accounts using the portal's demo buttons; demo accounts do not use a shared password. These accounts and listings are fictional/sample data, even when their names are based on the provided PDF. Do not use the sample accreditation status or contact details as evidence of a real owner or available room.
+
 - **CSU Accreditation Office (Admin):** `admin@carsu.edu.ph`
-- **Seeded Owners (from `BH NAMES.pdf`):** `nina@spotmybh.ph`, `juliever@spotmybh.ph`, `pj@spotmybh.ph`, `jules@spotmybh.ph`, `carlo@spotmybh.ph`, `maricel@spotmybh.ph`, `ramon@spotmybh.ph`, `jocelyn@spotmybh.ph`, `dante@spotmybh.ph`, `elena@spotmybh.ph` (or register any new owner account in the Owner Portal).
+- **Sample owners:** `nina@spotmybh.ph`, `juliever@spotmybh.ph`, `pj@spotmybh.ph`, `jules@spotmybh.ph`, `carlo@spotmybh.ph`, `maricel@spotmybh.ph`, `ramon@spotmybh.ph`, `jocelyn@spotmybh.ph`, `dante@spotmybh.ph`, `elena@spotmybh.ph`
+
+The demo-account directory, demo sign-in, and seeded records are disabled in production by default. Existing seeded rows are marked as demo and hidden from production users without deleting data. Never set `ENABLE_DEMO_DATA=true` on a live deployment.
+
+## Live Owner Onboarding
+
+Real owners must register their own accounts and submit current listing information, real photos, and applicable permits/clearances. CSU admins should verify the owner and documents before granting accreditation; only approved active listings are visible to students. Price and room-availability edits take effect immediately, while changes to an accredited listing's name, address/map pin, or documents return it to CSU review and temporarily remove its accredited listing from student search.
+
+Owner hide/restore is reversible. Permanent deletion is admin-only, requires typing the listing name, and removes related records such as comments and reports.
+
+## Validation Before Launch
+
+Run `npx tsc --noEmit`, `npm run build`, and `npm test`. Then exercise owner registration, document access from a second account, admin review/deletion, photo uploads, HTTPS, persistent-volume restart, and responsive map behavior on actual devices. Replace every sample listing with owner-submitted and CSU-verified data before inviting students.

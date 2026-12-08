@@ -295,6 +295,14 @@ export function App() {
 
       {/* Main Content */}
       <main className="flex-1">
+        {houses.some((house) => house.isDemo) && (
+          <div
+            role="status"
+            className="mx-auto mt-3 max-w-7xl rounded-xl border border-[#F2C572] bg-[#FFF8E6] px-4 py-2 text-center text-[12px] font-extrabold text-[#7A4B00]"
+          >
+            DEMO DATA: These sample houses, owners, contacts, availability, and photos are not verified. Do not rely on them for real housing decisions.
+          </div>
+        )}
         {loadingHouses ? (
           <div className="h-[80vh] flex flex-col items-center justify-center gap-3 text-[#6B7F78]">
             <div className="w-10 h-10 rounded-full border-4 border-[#DDF2E8] border-t-[#0F7B55] animate-spin" />

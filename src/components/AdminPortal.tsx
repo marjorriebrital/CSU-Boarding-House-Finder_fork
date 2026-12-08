@@ -17,8 +17,8 @@ export function AdminPortal({
   onHousesChanged,
   onBackToStudent,
 }: AdminPortalProps) {
-  const [email, setEmail] = useState('admin@carsu.edu.ph');
-  const [password, setPassword] = useState('csu2026');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
 
   const [houses, setHouses] = useState<BoardingHouse[]>([]);
@@ -26,16 +26,25 @@ export function AdminPortal({
   const [loading, setLoading] = useState(false);
   const [notesByHouse, setNotesByHouse] = useState<Record<number, string>>({});
   const [datesByHouse, setDatesByHouse] = useState<Record<number, string>>({});
+  const [ownerVerifiedByHouse, setOwnerVerifiedByHouse] = useState<Record<number, boolean>>({});
+  const [documentsReviewedByHouse, setDocumentsReviewedByHouse] = useState<Record<number, boolean>>({});
+  const [loadError, setLoadError] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [documentError, setDocumentError] = useState('');
+  const [busyHouseId, setBusyHouseId] = useState<number | null>(null);
 
   const loadApplications = async () => {
     if (!user || user.role !== 'admin') return;
     setLoading(true);
+    setLoadError('');
     try {
       const res = await api.getAdminApplications();
       setHouses(res.houses);
       setReports(res.reports);
-    } catch {
-      setHouses([]);
+      setOwnerVerifiedByHouse({});
+      setDocumentsReviewedByHouse({});
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Failed to load accreditation applications.');
     } finally {
       setLoading(false);
     }
@@ -61,17 +70,72 @@ export function AdminPortal({
     }
   };
 
+  const handleDemoAdminLogin = async () => {
+    setAuthError('');
+    try {
+      const res = await api.demoLogin('admin@carsu.edu.ph');
+      setStoredToken(res.token);
+      onUserChange(res.user);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Demo admin login failed.');
+    }
+  };
+
   const handleDecision = async (houseId: number, status: string) => {
+    if (
+      status === 'Accredited' &&
+      (!ownerVerifiedByHouse[houseId] || !documentsReviewedByHouse[houseId])
+    ) {
+      setActionError('Confirm the owner identity and review the submitted documents before granting accreditation.');
+      return;
+    }
+    setActionError('');
+    setBusyHouseId(houseId);
     try {
       await api.submitAdminDecision(houseId, {
         status,
         note: notesByHouse[houseId] || `Marked as ${status} by CSU Student Affairs.`,
         inspectionDate: datesByHouse[houseId] || '',
+        ownerIdentityVerified: ownerVerifiedByHouse[houseId] || false,
+        documentsReviewed: documentsReviewedByHouse[houseId] || false,
       });
       await loadApplications();
       onHousesChanged();
-    } catch {
-      // ignore
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Failed to update accreditation status.');
+    } finally {
+      setBusyHouseId(null);
+    }
+  };
+
+  const handleToggleListing = async (house: BoardingHouse) => {
+    setActionError('');
+    setBusyHouseId(house.id);
+    try {
+      await api.updateListingStatus(house.id, house.status === 'hidden' ? 'active' : 'hidden');
+      await loadApplications();
+      onHousesChanged();
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Failed to update listing status.');
+    } finally {
+      setBusyHouseId(null);
+    }
+  };
+
+  const handleDeleteListing = async (house: BoardingHouse) => {
+    if (window.prompt(`Permanently delete "${house.name}" and its related records? Type the listing name to confirm.`) !== house.name) {
+      return;
+    }
+    setActionError('');
+    setBusyHouseId(house.id);
+    try {
+      await api.deleteOwnerHouse(house.id);
+      await loadApplications();
+      onHousesChanged();
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Failed to delete listing.');
+    } finally {
+      setBusyHouseId(null);
     }
   };
 
@@ -136,9 +200,15 @@ export function AdminPortal({
                 Sign In as CSU Accreditation Admin
               </button>
             </form>
-            <p className="text-[11px] font-semibold text-[#6B7F78] text-center">
-              Demo credentials pre-filled: <code>admin@carsu.edu.ph</code> / <code>csu2026</code>
-            </p>
+            {import.meta.env.DEV && (
+              <button
+                type="button"
+                onClick={handleDemoAdminLogin}
+                className="w-full rounded-full border border-[#E4EBE7] bg-[#FDFBF3] px-4 py-2.5 text-[13px] font-extrabold text-[#6B7F78] cursor-pointer hover:bg-[#EFF9F3]"
+              >
+                Open local demo admin
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -183,7 +253,7 @@ export function AdminPortal({
               Accreditation Review Panel
             </h1>
             <p className="text-[13px] text-white/80 font-semibold mt-0.5">
-              Only approved houses receive the CSU Accredited badge and appear to students.
+              Verify the owner, current listing details, and submitted documents before granting accreditation.
             </p>
           </div>
           <div className="bg-white/10 rounded-2xl p-3.5 text-center">
@@ -197,10 +267,25 @@ export function AdminPortal({
         </div>
 
         {/* Applications List */}
+        {loadError && (
+          <div role="alert" className="bg-[#FFF5F5] border border-[#FECACA] text-[#B91C1C] rounded-2xl px-4 py-3 text-[13px] font-extrabold">
+            {loadError}
+          </div>
+        )}
+        {actionError && (
+          <div role="alert" className="bg-[#FFF5F5] border border-[#FECACA] text-[#B91C1C] rounded-2xl px-4 py-3 text-[13px] font-extrabold">
+            {actionError}
+          </div>
+        )}
         {loading ? (
           <p className="text-[14px] font-semibold text-[#6B7F78]">Loading applications...</p>
         ) : (
           <div className="space-y-4">
+            {houses.length === 0 && !loadError && (
+              <div className="bg-white rounded-[24px] p-6 border border-[#E4EBE7] text-[13px] font-semibold text-[#6B7F78]">
+                No boarding house applications or listings yet.
+              </div>
+            )}
             {houses.map((h) => (
               <div
                 key={h.id}
@@ -220,15 +305,31 @@ export function AdminPortal({
                         <h2 className="font-display text-[19px] font-semibold text-[#17302A]">
                           {h.name}
                         </h2>
+                        {h.isDemo && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF1C7] text-[#7A4B00]">
+                            DEMO — NOT VERIFIED
+                          </span>
+                        )}
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
-                            h.accredited
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                          h.isDemo
+                            ? 'bg-[#FFF1C7] text-[#7A4B00]'
+                            : h.accredited
                               ? 'bg-[#DDF2E8] text-[#0A5239]'
                               : 'bg-[#FFF1C7] text-[#17302A]'
+                        }`}
+                        >
+                        {h.isDemo ? `Sample: ${h.accreditationStatus}` : h.accreditationStatus}
+                        {!h.isDemo && h.accreditationRef ? ` · ${h.accreditationRef}` : ''}
+                        </span>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                            h.status === 'hidden'
+                              ? 'bg-[#E4EBE7] text-[#6B7F78]'
+                              : 'bg-[#DDF2E8] text-[#0A5239]'
                           }`}
                         >
-                          {h.accreditationStatus}
-                          {h.accreditationRef ? ` · ${h.accreditationRef}` : ''}
+                          {h.status === 'hidden' ? 'Hidden' : 'Public listing'}
                         </span>
                       </div>
                       <p className="text-[12px] font-semibold text-[#6B7F78]">
@@ -243,15 +344,71 @@ export function AdminPortal({
                 {h.docs && h.docs.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {h.docs.map((d, i) => (
-                      <span
+                      <button
                         key={i}
-                        className="bg-[#EFF9F3] text-[#0A5239] text-[11px] font-bold px-3 py-1 rounded-full"
+                        type="button"
+                        disabled={!d.url}
+                        onClick={() =>
+                          api.downloadDocument(d.url, d.name).catch((err) =>
+                            setDocumentError(err instanceof Error ? err.message : 'Document download failed.')
+                          )
+                        }
+                        className="bg-[#EFF9F3] text-[#0A5239] text-[11px] font-bold px-3 py-1 rounded-full disabled:opacity-60"
                       >
-                        📄 {d.type}: {d.name}
-                      </span>
+                        📄 {d.type}: {d.name} · Open
+                      </button>
                     ))}
                   </div>
                 )}
+                {documentError && (
+                  <p role="alert" className="text-[12px] font-bold text-[#B91C1C]">{documentError}</p>
+                )}
+
+                <div className="grid gap-2 rounded-xl bg-[#FDFBF3] p-3 text-[12px] font-bold text-[#17302A] sm:grid-cols-2">
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={ownerVerifiedByHouse[h.id] || false}
+                      onChange={(e) =>
+                        setOwnerVerifiedByHouse((prev) => ({ ...prev, [h.id]: e.target.checked }))
+                      }
+                    />
+                    Confirmed owner identity and contact details
+                  </label>
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={documentsReviewedByHouse[h.id] || false}
+                      onChange={(e) =>
+                        setDocumentsReviewedByHouse((prev) => ({ ...prev, [h.id]: e.target.checked }))
+                      }
+                    />
+                    Reviewed submitted permits and documents
+                  </label>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#E4EBE7] pt-3">
+                  <span className="text-[12px] font-extrabold text-[#6B7F78] mr-1">
+                    Listing visibility
+                  </span>
+                  <button
+                    type="button"
+                    disabled={busyHouseId === h.id}
+                    onClick={() => handleToggleListing(h)}
+                    className="px-3.5 py-2 rounded-full bg-[#FFF1C7] text-[#17302A] text-[12px] font-extrabold cursor-pointer disabled:opacity-60"
+                  >
+                    {h.status === 'hidden' ? 'Restore Listing' : 'Hide Listing'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busyHouseId === h.id}
+                    onClick={() => handleDeleteListing(h)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFF5F5] text-[#B91C1C] text-[12px] font-extrabold cursor-pointer disabled:opacity-60"
+                  >
+                    <SolarIcon name="trash-bin-trash-bold" size={14} />
+                    Delete Listing
+                  </button>
+                </div>
 
                 {/* Decision Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -278,29 +435,33 @@ export function AdminPortal({
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
+                    disabled={busyHouseId === h.id}
                     onClick={() => handleDecision(h.id, 'Under review')}
-                    className="px-3.5 py-2 rounded-full bg-[#EFF9F3] text-[#0A5239] text-[12px] font-extrabold cursor-pointer"
+                    className="px-3.5 py-2 rounded-full bg-[#EFF9F3] text-[#0A5239] text-[12px] font-extrabold cursor-pointer disabled:opacity-60"
                   >
                     Mark Under Review
                   </button>
                   <button
                     type="button"
+                    disabled={busyHouseId === h.id}
                     onClick={() => handleDecision(h.id, 'Inspection scheduled')}
-                    className="px-3.5 py-2 rounded-full bg-[#FFF1C7] text-[#17302A] text-[12px] font-extrabold cursor-pointer"
+                    className="px-3.5 py-2 rounded-full bg-[#FFF1C7] text-[#17302A] text-[12px] font-extrabold cursor-pointer disabled:opacity-60"
                   >
                     Schedule Inspection
                   </button>
                   <button
                     type="button"
+                    disabled={busyHouseId === h.id}
                     onClick={() => handleDecision(h.id, 'Needs changes')}
-                    className="px-3.5 py-2 rounded-full bg-[#FFE4E6] text-[#B91C1C] text-[12px] font-extrabold cursor-pointer"
+                    className="px-3.5 py-2 rounded-full bg-[#FFE4E6] text-[#B91C1C] text-[12px] font-extrabold cursor-pointer disabled:opacity-60"
                   >
                     Request Changes
                   </button>
                   <button
                     type="button"
+                    disabled={busyHouseId === h.id}
                     onClick={() => handleDecision(h.id, 'Accredited')}
-                    className="px-4 py-2 rounded-full bg-[#0F7B55] text-white text-[12px] font-extrabold cursor-pointer shadow-xs"
+                    className="px-4 py-2 rounded-full bg-[#0F7B55] text-white text-[12px] font-extrabold cursor-pointer shadow-xs disabled:opacity-60"
                   >
                     ✓ Approve &amp; Grant CSU Accredited Badge
                   </button>
