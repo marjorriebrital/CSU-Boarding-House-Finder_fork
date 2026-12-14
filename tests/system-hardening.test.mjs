@@ -18,13 +18,13 @@ async function unusedPort() {
   return port;
 }
 
-async function startServer(port, dataDir, uploadsDir, nodeEnv) {
+async function startServer(port, dataDir, uploadsDir, nodeEnv, enableDemoData = false) {
   const child = spawn(process.execPath, ['--no-warnings', 'server/index.mjs'], {
     cwd: root,
     env: {
       ...process.env,
       NODE_ENV: nodeEnv,
-      ENABLE_DEMO_DATA: '',
+      ENABLE_DEMO_DATA: enableDemoData ? 'true' : '',
       PORT: String(port),
       CSU_DATA_DIR: dataDir,
       CSU_UPLOADS_DIR: uploadsDir,
@@ -66,6 +66,47 @@ async function json(response) {
   return response.json();
 }
 
+test('development demo data is opt-in', async () => {
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'csu-bh-no-demo-'));
+  const dataDir = path.join(tempDir, 'data');
+  const uploadsDir = path.join(tempDir, 'uploads');
+  const port = await unusedPort();
+  let server;
+
+  try {
+    server = await startServer(port, dataDir, uploadsDir, 'development');
+    assert.deepEqual(
+      (await json(await request(server.baseUrl, '/api/auth/demo-accounts'))).accounts,
+      []
+    );
+    assert.deepEqual((await json(await request(server.baseUrl, '/api/houses'))).houses, []);
+    assert.equal((await request(server.baseUrl, '/api/auth/demo-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'admin@carsu.edu.ph' }),
+    })).status, 404);
+    const registration = await json(await request(server.baseUrl, '/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Owner Onboarding Test',
+        email: 'owner.onboarding@example.test',
+        password: 'test-owner-password-123',
+      }),
+    }));
+    assert.equal(registration.user.role, 'owner');
+    assert.deepEqual(
+      (await json(await request(server.baseUrl, '/api/owner/houses', {
+        token: registration.token,
+      }))).houses,
+      []
+    );
+  } finally {
+    if (server) await stopServer(server.child);
+    await fs.rm(tempDir, { recursive: true, force: true });
+  }
+});
+
 test('demo isolation, listing lifecycle, private documents, and production HTTPS', async () => {
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'csu-bh-hardening-'));
   const dataDir = path.join(tempDir, 'data');
@@ -74,7 +115,7 @@ test('demo isolation, listing lifecycle, private documents, and production HTTPS
   let server;
 
   try {
-    server = await startServer(port, dataDir, uploadsDir, 'development');
+    server = await startServer(port, dataDir, uploadsDir, 'development', true);
     const accounts = await json(await request(server.baseUrl, '/api/auth/demo-accounts'));
     assert.equal(accounts.accounts.length, 11);
 
@@ -286,7 +327,7 @@ test('demo isolation, listing lifecycle, private documents, and production HTTPS
       env: adminEnv,
     });
 
-    server = await startServer(port, dataDir, uploadsDir, 'production');
+    server = await startServer(port, dataDir, uploadsDir, 'production', true);
     assert.equal((await request(server.baseUrl, '/api/auth/demo-accounts', { https: true })).status, 200);
     assert.deepEqual(
       (await json(await request(server.baseUrl, '/api/auth/demo-accounts', { https: true }))).accounts,

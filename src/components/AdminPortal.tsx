@@ -20,6 +20,7 @@ export function AdminPortal({
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
+  const [demoAdminAvailable, setDemoAdminAvailable] = useState(false);
 
   const [houses, setHouses] = useState<BoardingHouse[]>([]);
   const [reports, setReports] = useState<ProblemReport[]>([]);
@@ -32,6 +33,14 @@ export function AdminPortal({
   const [actionError, setActionError] = useState('');
   const [documentError, setDocumentError] = useState('');
   const [busyHouseId, setBusyHouseId] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    api
+      .getDemoAccounts()
+      .then((res) => setDemoAdminAvailable(res.accounts.some((account) => account.role === 'admin')))
+      .catch((err) => setAuthError(err instanceof Error ? err.message : 'Failed to load demo accounts.'));
+  }, []);
 
   const loadApplications = async () => {
     if (!user || user.role !== 'admin') return;
@@ -200,7 +209,7 @@ export function AdminPortal({
                 Sign In as CSU Accreditation Admin
               </button>
             </form>
-            {import.meta.env.DEV && (
+            {import.meta.env.DEV && demoAdminAvailable && (
               <button
                 type="button"
                 onClick={handleDemoAdminLogin}

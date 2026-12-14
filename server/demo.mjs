@@ -14,9 +14,8 @@ export const DEMO_ACCOUNT_EMAILS = [
 
 export function demoDataEnabled() {
   return (
-    process.env.NODE_ENV === 'development' ||
-    process.env.NODE_ENV === 'test' ||
-    process.env.ENABLE_DEMO_DATA === 'true'
+    process.env.NODE_ENV !== 'production' &&
+    (process.env.NODE_ENV === 'test' || process.env.ENABLE_DEMO_DATA === 'true')
   );
 }
 

@@ -1,6 +1,6 @@
 # CSU Boarding House Finder
 
-A mobile-first (and tablet/laptop responsive) full-stack web application for **Caraga State University (CSU) — Ampayon, Butuan City**, designed from the [CSU Boarding House Finder MVP Plan.pdf](./CSU%20Boarding%20House%20Finder%20MVP%20Plan.pdf) and styled after the Figma app UI. Development mode can seed sample listings based on [BH NAMES.pdf](./BH%20NAMES.pdf); those records, owners, contact details, accreditation states, and illustrations are demo-only and are not verified.
+A mobile-first (and tablet/laptop responsive) full-stack web application for **Caraga State University (CSU) — Ampayon, Butuan City**, designed from the [CSU Boarding House Finder MVP Plan.pdf](./CSU%20Boarding%20House%20Finder%20MVP%20Plan.pdf) and styled after the Figma app UI. Demo listings, owners, contact details, accreditation states, and illustrations are fictional and unverified; they are disabled by default and must never be represented as real listings.
 
 ## Application Stack
 - **Frontend:** React 19 + TypeScript + Vite + Tailwind CSS v4
@@ -15,6 +15,13 @@ npm run dev
 ```
 - **Student & Owner App:** `http://localhost:5173`
 - **API Server:** `http://localhost:3001`
+
+Local development starts without demo listings or demo accounts. To explicitly enable demo fixtures for local testing, set the flag before starting the server:
+```powershell
+$env:ENABLE_DEMO_DATA='true'
+npm run dev
+```
+Restart without the flag to disable demo fixtures. Demo data is always disabled in production, even if the flag is set.
 
 Production mode (serves built `dist/` + API on port `3001`):
 ```bash
@@ -41,12 +48,12 @@ To deploy, connect this repository to Render and create a Blueprint from `render
 
 ## Local Demo Accounts (Development Only)
 
-Development mode can sign in to sample accounts using the portal's demo buttons; demo accounts do not use a shared password. These accounts and listings are fictional/sample data, even when their names are based on the provided PDF. Do not use the sample accreditation status or contact details as evidence of a real owner or available room.
+When `ENABLE_DEMO_DATA=true` is explicitly set in local development, the portal shows sample accounts that can sign in without a shared password. These accounts and listings are fictional/sample data, even when their names are based on the provided PDF. Do not use the sample accreditation status or contact details as evidence of a real owner or available room.
 
 - **CSU Accreditation Office (Admin):** `admin@carsu.edu.ph`
 - **Sample owners:** `nina@spotmybh.ph`, `juliever@spotmybh.ph`, `pj@spotmybh.ph`, `jules@spotmybh.ph`, `carlo@spotmybh.ph`, `maricel@spotmybh.ph`, `ramon@spotmybh.ph`, `jocelyn@spotmybh.ph`, `dante@spotmybh.ph`, `elena@spotmybh.ph`
 
-The demo-account directory, demo sign-in, and seeded records are disabled in production by default. Existing seeded rows are marked as demo and hidden from production users without deleting data. Never set `ENABLE_DEMO_DATA=true` on a live deployment.
+The demo-account directory, demo sign-in, and seeded records are disabled in production. Existing demo rows are marked as demo and hidden from production users without deleting data. Production code ignores `ENABLE_DEMO_DATA`.
 
 ## Live Owner Onboarding
 
