@@ -32,6 +32,8 @@ const DEFAULT_FILTERS: FilterState = {
 
 const STUDENT_STORAGE_KEY = 'csu_bh_student_state_v1';
 
+const isAdminPath = () => window.location.pathname.replace(/\/+$/, '') === '/admin';
+
 const DEFAULT_STUDENT_STATE: StudentState = {
   name: '',
   program: 'CSU Student',
@@ -47,7 +49,9 @@ const DEFAULT_STUDENT_STATE: StudentState = {
 export function App() {
   const [houses, setHouses] = useState<BoardingHouse[]>([]);
   const [loadingHouses, setLoadingHouses] = useState(true);
-  const [portal, setPortal] = useState<PortalView>('student');
+  const [portal, setPortal] = useState<PortalView>(() =>
+    isAdminPath() ? 'admin' : 'student'
+  );
   const [activeTab, setActiveTab] = useState<AppTab>('explore');
   const [selectedHouseId, setSelectedHouseId] = useState<number | null>(null);
   const [detailHouse, setDetailHouse] = useState<BoardingHouse | null>(null);
@@ -65,6 +69,12 @@ export function App() {
     }
     return DEFAULT_STUDENT_STATE;
   });
+
+  useEffect(() => {
+    const handlePopState = () => setPortal(isAdminPath() ? 'admin' : 'student');
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(student));
@@ -182,6 +192,11 @@ export function App() {
     );
   };
 
+  const leaveAdminPortal = () => {
+    if (isAdminPath()) window.history.pushState({}, '', '/');
+    setPortal('student');
+  };
+
   if (portal === 'owner') {
     return (
       <OwnerPortal
@@ -199,7 +214,7 @@ export function App() {
         user={authUser}
         onUserChange={setAuthUser}
         onHousesChanged={loadHouses}
-        onBackToStudent={() => setPortal('student')}
+        onBackToStudent={leaveAdminPortal}
       />
     );
   }
@@ -282,14 +297,6 @@ export function App() {
             <SolarIcon name="buildings-2-bold" size={16} />
             Owner Portal
           </button>
-          <button
-            type="button"
-            onClick={() => setPortal('admin')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFF1C7] hover:bg-[#ffe8a3] text-[#17302A] text-[12px] font-extrabold cursor-pointer transition"
-          >
-            <SolarIcon name="shield-check-bold" size={16} />
-            CSU Admin
-          </button>
         </div>
       </header>
 
@@ -322,7 +329,6 @@ export function App() {
                 onToggleSave={toggleSaveHouse}
                 filters={filters}
                 onUpdateFilters={updateFilters}
-                kuyaOutfit={student.kuyaOutfit}
                 onVisitHouse={markVisited}
                 onContactOwner={markContacted}
               />
@@ -407,6 +413,7 @@ export function App() {
         onToggleSave={toggleSaveHouse}
         onContactOwner={markContacted}
         onCommentPosted={loadHouses}
+        kuyaOutfit={student.kuyaOutfit}
       />
     </div>
   );

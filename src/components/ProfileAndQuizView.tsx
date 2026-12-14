@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { BoardingHouse, PortalView, StudentState } from '../types';
 import { formatDistance, formatPeso, getHouseIconAsset } from '../utils/format';
-import { KuyaCeeMascot } from './KuyaCeeMascot';
 import { SolarIcon } from './SolarIcon';
 
 interface ProfileAndQuizViewProps {
@@ -144,11 +143,9 @@ export function ProfileAndQuizView({
               </div>
 
               <div className="flex items-center gap-3 mt-4 bg-[#FFF8E8] rounded-[22px] p-3.5 border border-[#FFC531]/40">
-                <KuyaCeeMascot
-                  mode="ask"
-                  outfit={student.kuyaOutfit}
-                  className="w-20 h-24 shrink-0"
-                />
+                <div className="w-11 h-11 rounded-2xl bg-[#FFC531] text-[#17302A] flex items-center justify-center shrink-0">
+                  <SolarIcon name="check-circle-bold" size={24} />
+                </div>
                 <p className="text-[14px] font-bold text-[#17302A]">
                   These 3 boarding houses match your budget, vibe, and room style!
                 </p>
@@ -214,20 +211,11 @@ export function ProfileAndQuizView({
                 </span>
               </div>
 
-              {/* Kuya Cee question prompt */}
-              <div className="flex items-center gap-3 mt-6">
-                <KuyaCeeMascot
-                  mode="ask"
-                  outfit={student.kuyaOutfit}
-                  className="w-[100px] h-[135px] shrink-0"
-                />
-                <div className="relative bg-[#FFC531] text-[#17302A] font-extrabold text-[15px] px-4 py-3 rounded-[20px] shadow-sm">
-                  {quizStep === 0 && 'What monthly rent feels comfortable?'}
-                  {quizStep === 1 && 'How lively do you like your house?'}
-                  {quizStep === 2 && 'What room setup do you prefer?'}
-                  {quizStep === 3 && 'How close to CSU Ampayon Gate?'}
-                  <span className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#FFC531] rotate-45 rounded-[2px]" />
-                </div>
+              <div className="mt-6 rounded-2xl bg-[#FFF1C7] px-4 py-3 text-[15px] font-extrabold text-[#17302A]">
+                {quizStep === 0 && 'What monthly rent feels comfortable?'}
+                {quizStep === 1 && 'How lively do you like your house?'}
+                {quizStep === 2 && 'What room setup do you prefer?'}
+                {quizStep === 3 && 'How close to CSU Ampayon Gate?'}
               </div>
 
               {/* Options */}
@@ -396,12 +384,8 @@ export function ProfileAndQuizView({
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
         {/* Student Header + Profile */}
         <div className="bg-gradient-to-br from-[#14A074] to-[#0A5239] rounded-[28px] p-5 text-white shadow-lg flex flex-col sm:flex-row items-center gap-4">
-          <div className="bg-white/15 rounded-[22px] p-2 shrink-0">
-            <KuyaCeeMascot
-              mode="ask"
-              outfit={student.kuyaOutfit}
-              className="w-24 h-28"
-            />
+          <div className="w-20 h-20 sm:w-24 sm:h-24 bg-white/15 rounded-[22px] p-2 shrink-0 flex items-center justify-center">
+            <SolarIcon name="user-bold" size={42} className="text-white" />
           </div>
           <div className="flex-1 w-full text-center sm:text-left">
             <p className="text-[12px] font-extrabold text-[#FFC531] uppercase tracking-wider">
@@ -527,12 +511,12 @@ export function ProfileAndQuizView({
           </div>
         </div>
 
-        {/* Owner & CSU Admin Entry Points */}
+        {/* Owner Entry Point */}
         <div className="bg-white rounded-[24px] p-5 border border-[#E4EBE7] shadow-xs space-y-3">
           <h2 className="font-display text-[18px] font-semibold text-[#17302A]">
-            Boarding House Owners &amp; CSU Office
+            For Boarding House Owners
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3">
             <button
               type="button"
               onClick={() => onSwitchPortal('owner')}
@@ -551,23 +535,6 @@ export function ProfileAndQuizView({
               </div>
             </button>
 
-            <button
-              type="button"
-              onClick={() => onSwitchPortal('admin')}
-              className="p-4 rounded-2xl bg-[#FFF1C7] hover:bg-[#ffe8a3] text-left transition cursor-pointer flex items-center gap-3"
-            >
-              <div className="w-11 h-11 rounded-2xl bg-[#17302A] text-[#FFC531] flex items-center justify-center shrink-0">
-                <SolarIcon name="shield-check-bold" size={22} />
-              </div>
-              <div>
-                <p className="font-display text-[15px] font-semibold text-[#17302A]">
-                  CSU Accreditation Office
-                </p>
-                <p className="text-[12px] font-semibold text-[#17302A]/80">
-                  Review applications, schedule inspections &amp; grant CSU badges
-                </p>
-              </div>
-            </button>
           </div>
         </div>
       </div>

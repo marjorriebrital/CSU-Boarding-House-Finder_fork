@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
-import type { BoardingHouse, CommentItem } from '../types';
+import type { BoardingHouse, CommentItem, StudentState } from '../types';
 import {
   formatDistance,
   formatPeso,
@@ -8,6 +8,7 @@ import {
   getGoogleMapsPlaceUrl,
   getHouseIconAsset,
 } from '../utils/format';
+import { KuyaCeeMascot } from './KuyaCeeMascot';
 import { SolarIcon } from './SolarIcon';
 
 interface HouseDetailModalProps {
@@ -19,6 +20,7 @@ interface HouseDetailModalProps {
   onToggleSave: (id: number) => void;
   onContactOwner: (house: BoardingHouse) => void;
   onCommentPosted?: () => void;
+  kuyaOutfit: StudentState['kuyaOutfit'];
 }
 
 export function HouseDetailModal({
@@ -30,6 +32,7 @@ export function HouseDetailModal({
   onToggleSave,
   onContactOwner,
   onCommentPosted,
+  kuyaOutfit,
 }: HouseDetailModalProps) {
   const [photoIdx, setPhotoIdx] = useState(0);
   const [comments, setComments] = useState<CommentItem[]>([]);
@@ -211,6 +214,17 @@ export function HouseDetailModal({
               <p className="mt-2 text-[13px] font-semibold text-[#6B7F78] flex items-center gap-1.5">
                 <SolarIcon name="map-point-bold" size={15} className="text-[#0F7B55]" />
                 {house.address} · {formatDistance(house.distanceMeters)} from CSU
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5 rounded-2xl border border-[#FFC531]/40 bg-[#FFF8E8] px-3 py-2">
+              <KuyaCeeMascot
+                mode="ask"
+                outfit={kuyaOutfit}
+                className="w-12 h-14 shrink-0"
+              />
+              <p className="text-[12px] font-bold leading-snug text-[#17302A]">
+                Take a closer look at the rooms, amenities, and location below.
               </p>
             </div>
 

@@ -249,24 +249,53 @@ export function OwnerPortal({
   // Auth Screen
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#FDFBF3] py-6 px-4">
-        <div className="max-w-lg mx-auto">
+      <div className="min-h-screen bg-gradient-to-br from-[#EFF9F3] via-[#FDFBF3] to-[#FFF8E8] py-5 px-4 sm:py-10">
+        <div className="max-w-5xl mx-auto">
           <button
             type="button"
             onClick={onBackToStudent}
-            className="inline-flex items-center gap-2 text-[14px] font-extrabold text-[#6B7F78] hover:text-[#17302A] cursor-pointer mb-4"
+            className="inline-flex items-center gap-2 text-[14px] font-extrabold text-[#6B7F78] hover:text-[#17302A] cursor-pointer mb-5"
           >
             <SolarIcon name="alt-arrow-left-bold" size={18} />
             Back to Student App
           </button>
 
-          <div className="bg-white rounded-[28px] p-6 border border-[#E4EBE7] shadow-sm">
+          <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-5 items-stretch">
+            <section className="hidden lg:flex flex-col justify-between rounded-[28px] bg-gradient-to-br from-[#14A074] to-[#0A5239] p-8 text-white shadow-lg">
+              <div>
+                <p className="text-[12px] font-extrabold uppercase tracking-wider text-[#FFC531]">
+                  CSU Boarding House Finder
+                </p>
+                <h2 className="font-display text-[32px] leading-tight font-semibold mt-3">
+                  Your owner workspace
+                </h2>
+                <p className="text-[14px] font-semibold leading-relaxed text-white/85 mt-3">
+                  Keep your listing accurate, manage room availability, and follow your CSU accreditation application.
+                </p>
+              </div>
+              <div className="space-y-3 mt-8">
+                {[
+                  'Update photos, prices, and vacancies',
+                  'Set your exact map location',
+                  'Track CSU review and inspection status',
+                ].map((item, index) => (
+                  <div key={item} className="flex items-center gap-3 rounded-2xl bg-white/10 px-3.5 py-3">
+                    <span className="w-7 h-7 rounded-full bg-[#FFC531] text-[#17302A] flex items-center justify-center text-[12px] font-extrabold shrink-0">
+                      {index + 1}
+                    </span>
+                    <span className="text-[13px] font-bold">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <div className="bg-white rounded-[28px] p-5 sm:p-7 border border-[#E4EBE7] shadow-sm">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-[#0F7B55] text-white flex items-center justify-center">
                 <SolarIcon name="buildings-2-bold" size={24} />
               </div>
               <div>
-                <h1 className="font-display text-[24px] font-semibold text-[#17302A]">
+                <h1 className="font-display text-[21px] sm:text-[24px] leading-tight font-semibold text-[#17302A]">
                   Boarding House Owner Portal
                 </h1>
                 <p className="text-[13px] font-semibold text-[#6B7F78]">
@@ -400,6 +429,7 @@ export function OwnerPortal({
                 </div>
               </div>
             )}
+            </div>
           </div>
         </div>
       </div>
@@ -952,8 +982,8 @@ export function OwnerPortal({
 
   // Owner Dashboard
   return (
-    <div className="min-h-screen bg-[#FDFBF3] py-6 px-4 pb-16">
-      <div className="max-w-4xl mx-auto space-y-5">
+    <div className="min-h-screen bg-[#FDFBF3] py-5 px-4 pb-20 sm:py-7 sm:px-6">
+      <div className="max-w-6xl mx-auto space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -979,12 +1009,12 @@ export function OwnerPortal({
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-[#14A074] to-[#0A5239] rounded-[28px] p-6 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+        <div className="bg-gradient-to-br from-[#14A074] to-[#0A5239] rounded-[28px] p-5 sm:p-7 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
           <div>
             <p className="text-[12px] font-extrabold text-[#FFC531] uppercase tracking-wider">
               CSU Boarding House Owner Dashboard
             </p>
-            <h1 className="font-display text-[26px] font-semibold mt-0.5">
+            <h1 className="font-display text-[24px] sm:text-[30px] leading-tight font-semibold mt-1">
               Manage Your Properties &amp; CSU Accreditation
             </h1>
             <p className="text-[13px] text-white/90 font-semibold mt-1">
@@ -994,7 +1024,7 @@ export function OwnerPortal({
           <button
             type="button"
             onClick={startNewApplication}
-            className="shrink-0 inline-flex items-center gap-2 bg-[#FFC531] hover:bg-[#ffcf4f] text-[#17302A] font-display font-semibold px-5 py-3.5 rounded-full shadow-md cursor-pointer"
+            className="w-full sm:w-auto justify-center shrink-0 inline-flex items-center gap-2 bg-[#FFC531] hover:bg-[#ffcf4f] text-[#17302A] font-display font-semibold px-5 py-3.5 rounded-full shadow-md cursor-pointer"
           >
             <SolarIcon name="add-circle-bold" size={20} />
             Apply for CSU Accreditation
@@ -1042,7 +1072,7 @@ export function OwnerPortal({
               return (
                 <div
                   key={h.id}
-                  className="bg-white rounded-[26px] p-5 border border-[#E4EBE7] shadow-xs space-y-4"
+                  className="bg-white rounded-[26px] p-4 sm:p-6 border border-[#E4EBE7] shadow-xs space-y-4"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5">
@@ -1113,11 +1143,11 @@ export function OwnerPortal({
                   </div>
 
                   {/* Accreditation Status Tracker matching MVP Plan Page 9 */}
-                  <div className="bg-[#FDFBF3] rounded-2xl p-4 border border-[#E4EBE7]">
+                  <div className="bg-[#FDFBF3] rounded-2xl p-3 sm:p-4 border border-[#E4EBE7]">
                     <p className="text-[12px] font-extrabold text-[#6B7F78] mb-3">
                       CSU ACCREDITATION STATUS TRACKER
                     </p>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {ACCREDITATION_STEPS.map((st, idx) => {
                         const reached =
                           h.accreditationStatus === 'Needs changes'

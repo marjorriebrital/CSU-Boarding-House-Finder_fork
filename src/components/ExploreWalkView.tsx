@@ -6,7 +6,6 @@ import {
   getGoogleMapsDirectionsUrl,
   getHouseIconAsset,
 } from '../utils/format';
-import { KuyaCeeMascot } from './KuyaCeeMascot';
 import { RealCampusMap, type MapLayerMode } from './RealCampusMap';
 import { SolarIcon } from './SolarIcon';
 
@@ -21,17 +20,9 @@ interface ExploreWalkViewProps {
   onToggleSave: (id: number) => void;
   filters: FilterState;
   onUpdateFilters: (next: Partial<FilterState>) => void;
-  kuyaOutfit: 'csu-green' | 'golden-sun' | 'midnight-blue' | 'crimson-scholar';
   onVisitHouse: (id: number) => void;
   onContactOwner: (house: BoardingHouse) => void;
 }
-
-const KUYA_PROMPTS = [
-  'Hi po! How much is a room per month, and any beds open?',
-  'Excuse me po! Are solo or shared rooms available for CSU students?',
-  'Kumusta! What inclusions come with the monthly rent here?',
-  'Hello po! How many minutes is the walk to CSU Main Gate?',
-];
 
 export function ExploreWalkView({
   houses,
@@ -44,12 +35,10 @@ export function ExploreWalkView({
   onToggleSave,
   filters,
   onUpdateFilters,
-  kuyaOutfit,
   onVisitHouse,
   onContactOwner,
 }: ExploreWalkViewProps) {
   const [viewMode, setViewMode] = useState<'walk' | 'list'>('walk');
-  const [isWalking, setIsWalking] = useState(false);
   const [layerMode, setLayerMode] = useState<MapLayerMode>('google-street');
   const [recenterSignal, setRecenterSignal] = useState(0);
 
@@ -68,11 +57,7 @@ export function ExploreWalkView({
   const walkToIndex = (nextIdx: number) => {
     if (houses.length === 0) return;
     const wrapped = (nextIdx + houses.length) % houses.length;
-    setIsWalking(true);
     onSelectHouseId(houses[wrapped].id);
-    window.setTimeout(() => {
-      setIsWalking(false);
-    }, 850);
   };
 
   const cycleLayerMode = () => {
@@ -334,23 +319,6 @@ export function ExploreWalkView({
           <span className="hidden sm:inline text-[12px] font-extrabold">{layerLabel}</span>
         </button>
       </div>
-
-      {/* Kuya Cee Walking Character Overlay */}
-      {layerMode !== 'google-embed' && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-[268px] sm:bottom-[280px] lg:bottom-[235px] z-[450] flex flex-col items-center">
-          <div className="relative bg-[#FFC531] text-[#17302A] font-extrabold text-[13px] leading-snug px-4 py-2.5 rounded-[18px] shadow-[0_8px_18px_rgba(13,51,38,0.2)] max-w-[235px] text-center mb-1">
-            {isWalking
-              ? `Walking to ${currentHouse?.name || 'next house'}...`
-              : KUYA_PROMPTS[currentIdx % KUYA_PROMPTS.length]}
-            <span className="absolute left-1/2 -translate-x-1/2 -bottom-1.5 w-3.5 h-3.5 bg-[#FFC531] rotate-45 rounded-[2px]" />
-          </div>
-          <KuyaCeeMascot
-            mode={isWalking ? 'walk' : 'ask'}
-            outfit={kuyaOutfit}
-            className="w-[125px] h-[165px] sm:w-[140px] sm:h-[185px]"
-          />
-        </div>
-      )}
 
       {/* House Answer Card (Peek) matching Figma 02 */}
       <div className="absolute inset-x-0 bottom-[96px] lg:bottom-6 z-[500] px-4 flex justify-center pointer-events-none">

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { FilterState, RoomCategory } from '../types';
 import { formatPeso } from '../utils/format';
-import { KuyaCeeMascot } from './KuyaCeeMascot';
 import { SolarIcon } from './SolarIcon';
 
 interface OnboardingFlowProps {
@@ -64,26 +63,31 @@ export function OnboardingFlow({
             </span>
           </div>
 
-          {/* Kuya Cee + Speech Bubble + Houses */}
+          {/* Boarding-house illustration */}
           <div className="relative z-10 flex flex-col items-center my-4">
-            <div className="relative flex items-center justify-center w-full h-[310px]">
+            <div className="relative flex items-center justify-center w-full h-[280px]">
               <img
                 src="/assets/figma/house-2.svg"
                 alt=""
-                className="absolute left-0 bottom-6 w-24 h-24 object-contain drop-shadow-lg animate-float-slow"
+                className="absolute left-0 bottom-8 w-24 h-24 object-contain drop-shadow-lg animate-float-slow"
               />
               <img
                 src="/assets/figma/house-4.svg"
                 alt=""
-                className="absolute right-0 bottom-16 w-22 h-22 object-contain drop-shadow-lg animate-float-slow"
+                className="absolute right-0 bottom-12 w-22 h-22 object-contain drop-shadow-lg animate-float-slow"
               />
 
               <div className="relative flex flex-col items-center">
-                <div className="relative z-20 -mb-4 ml-20 bg-[#FFC531] text-[#17302A] font-extrabold text-[14px] px-4 py-2 rounded-[18px] shadow-md whitespace-nowrap">
-                  Kumusta! Ako si Kuya Cee.
-                  <span className="absolute left-5 -bottom-1.5 w-3.5 h-3.5 bg-[#FFC531] rotate-45 rounded-[2px]" />
+                <div className="w-36 h-36 rounded-[40px] bg-[#FFC531] p-8 shadow-[0_12px_28px_rgba(10,52,38,0.3)]">
+                  <img
+                    src="/assets/figma/logo-house.svg"
+                    alt=""
+                    className="w-full h-full object-contain"
+                  />
                 </div>
-                <KuyaCeeMascot mode="onboarding" className="w-[225px] h-[290px]" />
+                <span className="mt-3 text-[12px] font-extrabold uppercase tracking-wide text-white/90">
+                  Near CSU Ampayon
+                </span>
               </div>
             </div>
 
@@ -134,13 +138,13 @@ export function OnboardingFlow({
             <span className="text-[12px] font-extrabold text-[#6B7F78]">Step 2 of 2</span>
           </div>
 
-          {/* Kuya Cee asking budget */}
-          <div className="flex items-center gap-3 mt-4">
-            <KuyaCeeMascot mode="ask" className="w-[105px] h-[140px] shrink-0" />
-            <div className="relative bg-[#FFC531] text-[#17302A] font-extrabold text-[15px] leading-snug px-4 py-3 rounded-[20px] shadow-sm">
+          <div className="mt-5 rounded-2xl border border-[#FFC531]/50 bg-[#FFF1C7] p-4">
+            <p className="text-[12px] font-extrabold uppercase tracking-wide text-[#6B7F78]">
+              Find a place that fits
+            </p>
+            <p className="font-display text-[18px] font-semibold text-[#17302A] mt-1">
               What&apos;s your budget per month?
-              <span className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#FFC531] rotate-45 rounded-[2px]" />
-            </div>
+            </p>
           </div>
 
           {/* Budget Card */}
