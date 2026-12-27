@@ -42,7 +42,7 @@ Create or rotate an admin account through the one-time `npm run create-admin` co
 
 ## Recommended Hosting: Render
 
-The included [render.yaml](./render.yaml) configures a single Node.js web service with HTTPS, the production build, and a persistent disk mounted at `/var/data`. SQLite and uploaded photos/documents are stored on that disk. Render persistent disks require a paid web-service plan; disk-backed services run as a single instance and deployments can briefly interrupt service. This keeps the current SQLite design simple, but do not add replicas or autoscaling without migrating to shared production storage.
+The included [render.yaml](./render.yaml) configures a free, single-instance Node.js web service with HTTPS and the production build. This is for demos only: Render free services can spin down after inactivity, and their filesystem is ephemeral. SQLite data and uploaded photos/documents can be lost when the service spins down, restarts, or redeploys. Do not use this free deployment for real owner accounts or listings that must persist. Render's persistent disks require a paid web-service plan; deployments can still briefly interrupt service. Keep SQLite on one instance, back up the database and uploads, and do not add replicas or autoscaling without migrating to shared production storage.
 
 To deploy, connect this repository to Render and create a Blueprint from `render.yaml`. Set the prompted `ADMIN_EMAIL` and `ADMIN_PASSWORD` secrets; the initial deploy hook provisions the administrator. The service uses Render's provided `PORT`; `/api/health` is the health check. Never set `ENABLE_DEMO_DATA=true` in production.
 
